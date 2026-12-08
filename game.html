@@ -1,5 +1,72 @@
 
 <html>
 <script>
+
+   function gethumanChoice(){
+        let humanChoice=prompt("Enter rock, paper or scissors.")
+        return humanChoice;
+    }
+
+  function  getcomputerChoice(){
+        let computerChoice=Math.floor(Math.random()*3);
+        if(computerChoice===0){
+            return "rock"
+        }
+        else if(computerChoice===1){
+            return "paper"
+        }
+        else{
+            return "scissors"
+        }
+    }
+
+    function playRound(humanChoice, computerChoice){
+
+        
+
+        if(humanChoice===computerChoice){
+            console.log("BOT:"+computerChoice+" HUMANS:"+humanChoice)
+            console.log("DRAW")
+
+        }
+        if(humanChoice==="rock" && computerChoice==="paper"||humanChoice==="paper" && computerChoice==="scissors"||humanChoice==="scissors" && computerChoice==="rock"){
+           console.log("BOT:"+computerChoice+" HUMANS:"+humanChoice)
+            console.log("Bot WINS!")
+            return 0
+    
+        }
+        else if(humanChoice==="rock" && computerChoice==="scissors"||humanChoice==="paper" && computerChoice==="rock"||humanChoice==="scissors" && computerChoice==="paper"){
+            console.log("BOT:"+computerChoice+" HUMANS:"+humanChoice)
+            console.log("HUMANS WINS!")
+            return 1
+        }
+
+    }
+
+    let humanScore=0,botScore=0
+for(i=0;i<5;i++){
+    const humanSelection=gethumanChoice();
+    const computerSelection=getcomputerChoice();
+    let score=playRound(humanSelection,computerSelection);
+    if(score===0){
+        botScore++
+    }
+    else if(score===1){
+        humanScore++
+    }
+
+}
+console.log("HUMAN SCORE:"+humanScore+" BOT SCORE:"+botScore)
+if(humanScore===botScore){
+    console.log("GAME ENDS IN A DRAW!")
+}
+else if(humanScore>botScore){
+    console.log("HUMANS WIN THE GAME!")
+}
+else{
+    console.log("BOT WINS THE GAME!")
+}
+    
+
 </script>
 </html>
